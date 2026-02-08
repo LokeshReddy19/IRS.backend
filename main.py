@@ -3,7 +3,6 @@ import os
 import io
 import numpy as np
 import nltk
-import faiss
 
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
