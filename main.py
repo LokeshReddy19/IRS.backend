@@ -36,7 +36,14 @@ db = client.enterprise_db
 collection = db.documents
 
 # -------------------- MODELS --------------------
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+embedding_model =None
+
+def get_model():
+    global model
+    if model is None:
+        model = SentenceTransformer("all-MiniLM-L6-v2")
+    return model
+
 mistral_client = Mistral(api_key=os.getenv("MISTRAL_API_KEY"))
 
 # -------------------- CHUNKING --------------------
@@ -171,3 +178,4 @@ Question:
     answer = response.choices[0].message.content
 
     return {"answer": answer}
+
