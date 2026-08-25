@@ -3,6 +3,7 @@ import os
 import io
 import numpy as np
 import nltk
+import faiss
 
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,14 +37,7 @@ db = client.enterprise_db
 collection = db.documents
 
 # -------------------- MODELS --------------------
-embedding_model =None
-
-def get_model():
-    global model
-    if model is None:
-        model = SentenceTransformer("all-MiniLM-L6-v2")
-    return model
-
+embedding_model = SentenceTransformer("paraphrase-MiniLM-L3-v2")
 mistral_client = Mistral(api_key=os.getenv("MISTRAL_API_KEY"))
 
 # -------------------- CHUNKING --------------------
